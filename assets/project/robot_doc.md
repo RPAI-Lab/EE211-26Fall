@@ -16,7 +16,9 @@ nav_exclude: true
 <br>
 
 ## Robot Configuration
-The robot used in this project is a modified TurtleBot4[^tb4], built on a Create3[^create3] base, fitted with a LiDAR[^lidar], a pan-tilt mount, an arm[^arm], an IMU[^imu], and a depth camera[^camera]. A NUC sits on top as the onboard computer, running Ubuntu and ROS2.
+The robot used in this project is a modified TurtleBot4[^tb4], built on a Create3[^create3] base, fitted with a LiDAR[^lidar], a pan-tilt mount, an arm, an IMU[^imu], and a depth camera[^camera]. A NUC sits on top as the onboard computer, running Ubuntu and ROS2.
+
+The older robots use an **Interbotix PincherX-100 (PX100)**[^arm]. The newer robots use a **PhantomX Pincher-style arm with AX-12A servos**; see the [new arm guide]({{ '/assets/project/robot_doc/phantomx_pincher/' | relative_url }}) for its 3D model and ROS 2 packages.
 
 <img src="{{ '/assets/project/imgs/platform-diagram.jpg' | relative_url }}" alt="labeled robot platform diagram" style="zoom:50%;" />
 

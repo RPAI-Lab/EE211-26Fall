@@ -1,0 +1,671 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="ee211_legacy_chassis_phantomx_pincher">
+  <!-- Local visual comparison: EE211 legacy tb_full.urdf.xacro, with the PX100 subtree replaced by Viejony/phantomx_pincher (bce5580). No supplier CAD triangles are used. -->
+  <!-- Zero is the reference fixture pose fitted to the supplier gripping faces. Shoulder/elbow/wrist absolute reference angles and jaw install offset are baked into origins for browser previews. No physical calibration or collision model for the arm. -->
+  <link name="base_link">
+    <visual>
+      <origin rpy="0 0 1.5707963267948966" xyz="0 0 0.039200000000000006" />
+      <geometry>
+        <mesh filename="meshes/create3_body_visual.stl" />
+      </geometry>
+    </visual>
+    <collision name="create3_base_collision">
+      <origin rpy="0 0 1.5707963267948966" xyz="0 0 0.04920000000000001" />
+      <geometry>
+        <cylinder length="0.06" radius="0.16399999999999998" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0 0 0.0742" />
+      <mass value="2.3" />
+      <inertia ixx="0.016155199999999998" ixy="0.0" ixz="0.0" iyy="0.016155199999999998" iyz="0.0" izz="0.03093039999999999" />
+    </inertial>
+  </link>
+  <joint name="bumper_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="bumper" />
+    <origin xyz="0 0 0.039200000000000006" />
+  </joint>
+  <link name="bumper">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/create3_bumper_visual.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/create3_bumper_collision.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.08 0 0.02" />
+      <mass value="0.1" />
+      <inertia ixx="0.0013483753405" ixy="0.0000000454352" ixz="0.0000014434849" iyy="0.0002521736852" iyz="-0.0000000006721" izz="0.0015442525386" />
+    </inertial>
+  </link>
+  <joint name="bump_front_center_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="bump_front_center" />
+    <origin rpy="0 0 0" xyz="0.175 0 0.039" />
+  </joint>
+  <link name="bump_front_center" />
+  <joint name="bump_front_left_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="bump_front_left" />
+    <origin rpy="0 0 0.5235985" xyz="0.02345 -0.0875 0.025" />
+  </joint>
+  <link name="bump_front_left" />
+  <joint name="bump_front_right_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="bump_front_right" />
+    <origin rpy="0 0 -0.5235985" xyz="0.02345 0.0875 0.025" />
+  </joint>
+  <link name="bump_front_right" />
+  <joint name="bump_left_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="bump_left" />
+    <origin rpy="0 0 1.047193" xyz="0.0875 -0.15155 0.025" />
+  </joint>
+  <link name="bump_left" />
+  <joint name="bump_right_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="bump_right" />
+    <origin rpy="0 0 -1.047193" xyz="0.0875 0.15155 0.025" />
+  </joint>
+  <link name="bump_right" />
+  <joint name="wheel_drop_left_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="wheel_drop_left" />
+    <origin rpy="-1.5707963267948966 0 0" xyz="0 0.1165 0.04020000000000001" />
+    <axis xyz="0 1 0" />
+    <limit effort="0" lower="0" upper="0.03" velocity="0" />
+    <dynamics damping="50" friction="0.1" />
+  </joint>
+  <link name="wheel_drop_left">
+    <inertial>
+      <mass value="0.05" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="2.0833333333333336e-05" ixy="0.0" ixz="0.0" iyy="2.0833333333333336e-05" iyz="0.0" izz="2.0833333333333336e-05" />
+    </inertial>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="wheel_drop_left" />
+    <child link="left_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="left_wheel">
+    <visual>
+      <geometry>
+        <cylinder length="0.015" radius="0.035750000000000004" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.015" radius="0.035750000000000004" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="6.765312500000001e-05" ixy="0.0" ixz="0.0" iyy="6.765312500000001e-05" iyz="0.0" izz="0.00012780625000000003" />
+    </inertial>
+  </link>
+  <joint name="wheel_drop_right_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="wheel_drop_right" />
+    <origin rpy="-1.5707963267948966 0 0" xyz="0 -0.1165 0.04020000000000001" />
+    <axis xyz="0 1 0" />
+    <limit effort="0" lower="0" upper="0.03" velocity="0" />
+    <dynamics damping="50" friction="0.1" />
+  </joint>
+  <link name="wheel_drop_right">
+    <inertial>
+      <mass value="0.05" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="2.0833333333333336e-05" ixy="0.0" ixz="0.0" iyy="2.0833333333333336e-05" iyz="0.0" izz="2.0833333333333336e-05" />
+    </inertial>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="wheel_drop_right" />
+    <child link="right_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="right_wheel">
+    <visual>
+      <geometry>
+        <cylinder length="0.015" radius="0.035750000000000004" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.015" radius="0.035750000000000004" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="6.765312500000001e-05" ixy="0.0" ixz="0.0" iyy="6.765312500000001e-05" iyz="0.0" izz="0.00012780625000000003" />
+    </inertial>
+  </link>
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="front_caster_link" />
+    <origin rpy="-1.5707963267948966 0 0" xyz="0.125 0 0.012200000000000003" />
+  </joint>
+  <link name="front_caster_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.01" />
+      <inertia ixx="4.0000000000000003e-07" ixy="0.0" ixz="0.0" iyy="4.0000000000000003e-07" iyz="0.0" izz="4.0000000000000003e-07" />
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0.050613 0.043673 0.0844" />
+    <parent link="base_link" />
+    <child link="imu_link" />
+  </joint>
+  <link name="imu_link">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="mouse_joint" type="fixed">
+    <origin rpy="0 0 -0.7853981633974483" xyz="0.1015 0.087 0.009200000000000007" />
+    <parent link="base_link" />
+    <child link="mouse" />
+  </joint>
+  <link name="mouse">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="cliff_side_left_joint" type="fixed">
+    <origin rpy="0 1.3962634015954636 2.921681167838508" xyz="0.06 0.145 0.01920000000000001" />
+    <parent link="base_link" />
+    <child link="cliff_side_left" />
+  </joint>
+  <link name="cliff_side_left">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="cliff_side_right_joint" type="fixed">
+    <origin rpy="0 1.3962634015954636 -2.921681167838508" xyz="0.06 -0.145 0.01920000000000001" />
+    <parent link="base_link" />
+    <child link="cliff_side_right" />
+  </joint>
+  <link name="cliff_side_right">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="cliff_front_left_joint" type="fixed">
+    <origin rpy="0 1.3962634015954636 1.1397000015522971" xyz="0.16 0.045 0.01920000000000001" />
+    <parent link="base_link" />
+    <child link="cliff_front_left" />
+  </joint>
+  <link name="cliff_front_left">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="cliff_front_right_joint" type="fixed">
+    <origin rpy="0 1.3962634015954636 -1.1397000015522971" xyz="0.16 -0.045 0.01920000000000001" />
+    <parent link="base_link" />
+    <child link="cliff_front_right" />
+  </joint>
+  <link name="cliff_front_right">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="ir_intensity_front_center_left_joint" type="fixed">
+    <origin xyz="0.1540 0 0.05720000000000001" />
+    <parent link="base_link" />
+    <child link="ir_intensity_front_center_left" />
+  </joint>
+  <link name="ir_intensity_front_center_left">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="ir_intensity_front_center_right_joint" type="fixed">
+    <origin rpy="0 0 -0.436" xyz="0.1396 -0.0651 0.05720000000000001" />
+    <parent link="base_link" />
+    <child link="ir_intensity_front_center_right" />
+  </joint>
+  <link name="ir_intensity_front_center_right">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="ir_intensity_front_left_joint" type="fixed">
+    <origin rpy="0 0 0.436" xyz="0.1396 0.0651 0.05720000000000001" />
+    <parent link="base_link" />
+    <child link="ir_intensity_front_left" />
+  </joint>
+  <link name="ir_intensity_front_left">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="ir_intensity_front_right_joint" type="fixed">
+    <origin rpy="0 0 -0.873" xyz="0.0990 -0.1180 0.05720000000000001" />
+    <parent link="base_link" />
+    <child link="ir_intensity_front_right" />
+  </joint>
+  <link name="ir_intensity_front_right">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="ir_intensity_left_joint" type="fixed">
+    <origin rpy="0 0 0.873" xyz="0.0990 0.1180 0.05720000000000001" />
+    <parent link="base_link" />
+    <child link="ir_intensity_left" />
+  </joint>
+  <link name="ir_intensity_left">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="ir_intensity_right_joint" type="fixed">
+    <origin rpy="0 0 -1.309" xyz="0.0399 -0.1488 0.05720000000000001" />
+    <parent link="base_link" />
+    <child link="ir_intensity_right" />
+  </joint>
+  <link name="ir_intensity_right">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="ir_intensity_side_left_joint" type="fixed">
+    <origin rpy="0 0 1.309" xyz="0.0399 0.1488 0.05720000000000001" />
+    <parent link="base_link" />
+    <child link="ir_intensity_side_left" />
+  </joint>
+  <link name="ir_intensity_side_left">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <joint name="button_1_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="button_1" />
+    <origin rpy="0 -1.5707963267948966 0" xyz="0.06 0.37 0.1442" />
+  </joint>
+  <link name="button_1" />
+  <joint name="button_2_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="button_2" />
+    <origin rpy="0 -1.5707963267948966 0" xyz="0.06 -0.37 0.1442" />
+  </joint>
+  <link name="button_2" />
+  <joint name="button_power_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="button_power" />
+    <origin rpy="0 -1.5707963267948966 0" xyz="0.06 0 0.1442" />
+  </joint>
+  <link name="button_power" />
+  <joint name="ir_omni_joint" type="fixed">
+    <origin xyz="0.153 0 0.09920000000000001" />
+    <parent link="base_link" />
+    <child link="ir_omni" />
+  </joint>
+  <link name="ir_omni">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1.6666666666666668e-07" ixy="0.0" ixz="0.0" iyy="1.6666666666666668e-07" iyz="0.0" izz="1.6666666666666668e-07" />
+    </inertial>
+  </link>
+  <material name="interbotix_black">
+    <texture filename="package://interbotix_xsarm_descriptions/meshes/interbotix_black.png" />
+  </material>
+  <link name="top_fix_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/iqr_tb4_pro.stl" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.0 0.0 0.0 0.8" />
+      </material>
+    </visual>
+  </link>
+  <joint name="pan_tilt_base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.019 0 0.2804" />
+    <parent link="top_fix_link" />
+    <child link="pan_tilt_base_link" />
+  </joint>
+  <link name="pan_tilt_base_link">
+    <visual>
+      <origin rpy="0 0 -1.5707963267948966" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/pan_tilt_base.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="pan_tilt_yaw_link">
+    <visual>
+      <origin rpy="0 0 -1.5707963267948966" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/pan_tilt_yaw.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="pan_tilt_yaw_joint" type="revolute">
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.023" />
+    <parent link="pan_tilt_base_link" />
+    <child link="pan_tilt_yaw_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="0.0" lower="-1.0471975511965976" upper="1.0471975511965976" velocity="0.5235987755982988" />
+  </joint>
+  <link name="pan_tilt_pitch_link">
+    <visual>
+      <origin rpy="0 0 -1.5707963267948966" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/pan_tilt_pitch.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="pan_tilt_pitch_joint" type="revolute">
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.062" />
+    <parent link="pan_tilt_yaw_link" />
+    <child link="pan_tilt_pitch_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="0.0" lower="-1.0471975511965976" upper="1.0471975511965976" velocity="0.5235987755982988" />
+  </joint>
+  <link name="pan_tilt_surface" />
+  <joint name="pan_tilt_surface_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.032" />
+    <parent link="pan_tilt_pitch_link" />
+    <child link="pan_tilt_surface" />
+  </joint>
+  <material name="camera_aluminum">
+    <color rgba="0.5 0.5 0.5 1" />
+  </material>
+  <joint name="camera_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.04515 0 0.005" />
+    <parent link="pan_tilt_surface" />
+    <child link="camera_bottom_screw_frame" />
+  </joint>
+  <link name="camera_bottom_screw_frame" />
+  <joint name="camera_link_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.0175 0.0125" />
+    <parent link="camera_bottom_screw_frame" />
+    <child link="camera_link" />
+  </joint>
+  <link name="camera_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0.0149 -0.0175 0" />
+      <geometry>
+        <mesh filename="meshes/d435.stl" />
+      </geometry>
+      <material name="camera_aluminum" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.0175 0" />
+      <geometry>
+        <box size="0.02505 0.09 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.564" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.003881243" ixy="0.0" ixz="0.0" iyy="0.000498940" iyz="0.0" izz="0.003879257" />
+    </inertial>
+  </link>
+  <joint name="camera_depth_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="camera_link" />
+    <child link="camera_depth_frame" />
+  </joint>
+  <link name="camera_depth_frame" />
+  <joint name="camera_depth_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="camera_depth_frame" />
+    <child link="camera_depth_optical_frame" />
+  </joint>
+  <link name="camera_depth_optical_frame" />
+  <joint name="camera_left_ir_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.0 0" />
+    <parent link="camera_depth_frame" />
+    <child link="camera_left_ir_frame" />
+  </joint>
+  <link name="camera_left_ir_frame" />
+  <joint name="camera_left_ir_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="camera_left_ir_frame" />
+    <child link="camera_left_ir_optical_frame" />
+  </joint>
+  <link name="camera_left_ir_optical_frame" />
+  <joint name="camera_right_ir_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 -0.05 0" />
+    <parent link="camera_depth_frame" />
+    <child link="camera_right_ir_frame" />
+  </joint>
+  <link name="camera_right_ir_frame" />
+  <joint name="camera_right_ir_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="camera_right_ir_frame" />
+    <child link="camera_right_ir_optical_frame" />
+  </joint>
+  <link name="camera_right_ir_optical_frame" />
+  <joint name="camera_color_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.015 0" />
+    <parent link="camera_depth_frame" />
+    <child link="camera_color_frame" />
+  </joint>
+  <link name="camera_color_frame" />
+  <joint name="camera_color_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="camera_color_frame" />
+    <child link="camera_color_optical_frame" />
+  </joint>
+  <link name="camera_color_optical_frame" />
+  <link name="imu_extra_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.02" radius="0.02" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.0 0.0 0.0 0.8" />
+      </material>
+    </visual>
+  </link>
+  <joint name="imu_extra_joint" type="fixed">
+    <parent link="top_fix_link" />
+    <child link="imu_extra_link" />
+    <origin xyz="0 0 0.1014" />
+  </joint>
+  <joint name="top_fix_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="top_fix_link" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="laser_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 -0.005" />
+      <geometry>
+        <cylinder length="0.041" radius="0.038" />
+      </geometry>
+      <material name="black">
+        <color rgba="0.0 0.0 0.0 0.8" />
+      </material>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="top_fix_link" />
+    <child link="laser_link" />
+    <origin rpy="0 0 3.1415926" xyz="0 0 0.478" />
+  </joint>
+  <material name="phantomx_teal">
+    <color rgba="0.04 0.53 0.67 1" />
+  </material>
+  <link name="phantomx_base_link" />
+  <joint name="phantomx_mount_joint" type="fixed">
+    <parent link="top_fix_link" />
+    <child link="phantomx_base_link" />
+    <origin xyz="0.0814999998232041 0 0.0928854587654662" rpy="0 0 0" />
+  </joint>
+  <link name="phantomx_shoulder_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 1.5707963267949" />
+      <geometry>
+        <mesh filename="meshes/phantomx_shoulder.stl" />
+      </geometry>
+      <material name="phantomx_teal" />
+    </visual>
+  </link>
+  <link name="phantomx_lower_arm_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/phantomx_lower_arm.stl" />
+      </geometry>
+      <material name="phantomx_teal" />
+    </visual>
+  </link>
+  <link name="phantomx_upper_arm_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/phantomx_lower_arm.stl" />
+      </geometry>
+      <material name="phantomx_teal" />
+    </visual>
+  </link>
+  <link name="phantomx_wrist_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/phantomx_gripper_body.stl" />
+      </geometry>
+      <material name="phantomx_teal" />
+    </visual>
+  </link>
+  <joint name="waist" type="revolute">
+    <parent link="phantomx_base_link" />
+    <child link="phantomx_shoulder_link" />
+    <origin xyz="0 0 0.137" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.617993" upper="2.617993" effort="1000" velocity="0.5" />
+  </joint>
+  <joint name="shoulder" type="revolute">
+    <parent link="phantomx_shoulder_link" />
+    <child link="phantomx_lower_arm_link" />
+    <origin xyz="0 0 0" rpy="-1.5707963267949 -1.28917930477493 3.14159265358979" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.89961002201996" upper="2.33637597798004" effort="1000" velocity="0.5" />
+  </joint>
+  <joint name="elbow" type="revolute">
+    <parent link="phantomx_lower_arm_link" />
+    <child link="phantomx_upper_arm_link" />
+    <origin xyz="0.105 0 0" rpy="0 0 -2.34255512557182" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.275437874428175" upper="4.96054812557182" effort="1000" velocity="0.5" />
+  </joint>
+  <joint name="wrist_angle" type="revolute">
+    <parent link="phantomx_upper_arm_link" />
+    <child link="phantomx_wrist_link" />
+    <origin xyz="0.105 0 0" rpy="0 0 0.490141776756964" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.10813477675696" upper="2.12785122324304" effort="1000" velocity="0.5" />
+  </joint>
+  <link name="phantomx_right_finger_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/phantomx_finger.stl" />
+      </geometry>
+      <material name="phantomx_teal" />
+    </visual>
+  </link>
+  <joint name="right_finger" type="prismatic">
+    <parent link="phantomx_wrist_link" />
+    <child link="phantomx_right_finger_link" />
+    <origin xyz="0.071844 0 0.0183033618107438" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.015" upper="0" effort="1000" velocity="0.5" />
+  </joint>
+  <link name="phantomx_left_finger_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/phantomx_finger.stl" />
+      </geometry>
+      <material name="phantomx_teal" />
+    </visual>
+  </link>
+  <joint name="left_finger" type="prismatic">
+    <parent link="phantomx_wrist_link" />
+    <child link="phantomx_left_finger_link" />
+    <origin xyz="0.071844 0 -0.0183033618107438" rpy="3.14159265358979 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.015" upper="0" effort="1000" velocity="0.5" />
+    <mimic joint="right_finger" multiplier="1" offset="0" />
+  </joint>
+  <link name="ee_gripper_link" />
+  <joint name="phantomx_grip_center" type="fixed">
+    <parent link="phantomx_wrist_link" />
+    <child link="ee_gripper_link" />
+    <origin xyz="0.0919747981990165 0 0" rpy="-1.5707963267949 0 0" />
+  </joint>
+</robot>

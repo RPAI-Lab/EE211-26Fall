@@ -1,0 +1,51 @@
+# Raw driver calibration, not a ROS parameters file. Replace every null by
+# a value measured or commissioned for this robot. The template cannot run.
+serial:
+  device: null  # Absolute path to the half-duplex TTL adapter; prefer /dev/serial/by-id/…
+  baudrate: null  # Must match all five servos and be supported by the SDK
+
+# direction is +1 if increasing motor ticks increases the ROS joint angle,
+# or -1 otherwise. zero_tick defines the ROS/URDF zero in motor ticks.
+# min_tick/max_tick are commissioned mechanical bounds, not servo defaults.
+# moving_speed is a commissioned AX-12A joint-mode raw value, 1–1023 (0 is unlimited).
+joints:
+  waist:
+    id: null
+    direction: null
+    zero_tick: null
+    min_tick: null
+    max_tick: null
+    moving_speed: null
+  shoulder:
+    id: null
+    direction: null
+    zero_tick: null
+    min_tick: null
+    max_tick: null
+    moving_speed: null
+  elbow:
+    id: null
+    direction: null
+    zero_tick: null
+    min_tick: null
+    max_tick: null
+    moving_speed: null
+  wrist_angle:
+    id: null
+    direction: null
+    zero_tick: null
+    min_tick: null
+    max_tick: null
+    moving_speed: null
+
+gripper:
+  id: null
+  min_tick: null
+  max_tick: null
+  moving_speed: null
+  # Stroke of ONE jaw in metres, not the full gap. List measured pairs in
+  # ascending stroke order. Ticks must all increase or all decrease.
+  # First tick defines 0 m; last stroke must be >0 and <=0.015 m.
+  stroke_calibration:
+    - {stroke_m: 0.0, tick: null}
+    - {stroke_m: null, tick: null}
