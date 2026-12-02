@@ -62,7 +62,7 @@ Baseline 70 points + bonus 30 points, 100 in total. The final demo takes place i
 
 
 ### System Analysis <span style="float: right;">+5 points</span>
-> Submit a concise report (2 pages max) with figures before Week 14; data must be your own measurements. One item +3, both +5
+> Send a concise report (2 pages max) with figures directly to TA Zhaoqing Zeng in a private QQ message by **December 14 at 23:59**. Use your own measurements. One item +3, both +5.
 
 - Performance optimization
   - Reduce detection latency; report before and after
