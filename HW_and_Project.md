@@ -44,14 +44,14 @@ Baseline 70 points + bonus 30 points, 100 in total. The final demo takes place i
 > Pick the target cube, then place it onto the target area
 
 - Pick the cube from a fixed pose, then place.  		<span style="float: right; color: #7253ed;">32 points</span>
-- Pick the cube from a random pose within an area, then place.  		<span style="float: right; color: #7253ed;">+10 points</span>
+- Pick the cube from a random pose within an area (position randomization ≈ 0.1 m), then place.  		<span style="float: right; color: #7253ed;">+10 points</span>
 <br>
 
 ### Navigation <span style="float: right;">38 points</span>
 > Navigate autonomously across the given map
 
 - Navigate on a map with fixed obstacles 				<span style="float: right; color: #7253ed;">28 points</span>
-- Navigate on a map with randomly placed obstacles  				<span style="float: right; color: #7253ed;">+10 points</span>
+- Navigate on a map with randomly placed obstacles (position randomization ≈ 0.4 m)  				<span style="float: right; color: #7253ed;">+10 points</span>
 
 
 ### Detection <span style="float: right;">15 points</span>
