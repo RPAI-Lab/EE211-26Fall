@@ -34,8 +34,10 @@ description: Course Homework and Project.
 
 **Project Description & Grading**
 
-The project requires autonomous completion of navigation, pick & place and visual detection tasks on the robot.
-Baseline 70 points + bonus 30 points, 100 in total. The final demo takes place in Week 15: each group gets one run, bonus items are checked in the same run with the same code, and a group that fails may retry once if time allows. Any tools, including AI agents, may be used during preparation.
+- **Task**: autonomous navigation, pick & place, and visual detection on the robot.
+- **Scoring**: 100 total = 70 baseline + 30 bonus.
+- **Demo**: formal slot on **December 23**; early slot on **December 16**.
+- **Runs**: each group gets **three runs**; bonus items are checked in the same runs with the same code, and the best result counts.
 
 <img src="https://rpai-lab.github.io/EE211-25Fall/assets/images/proj_description_pic1.png" alt="map illustration" style="zoom:25%;" />
 
@@ -51,7 +53,7 @@ Baseline 70 points + bonus 30 points, 100 in total. The final demo takes place i
 > Navigate autonomously across the given map
 
 - Navigate on a map with fixed obstacles 				<span style="float: right; color: #7253ed;">28 points</span>
-- Navigate on a map with randomly placed obstacles (position randomization ≈ 0.4 m)  				<span style="float: right; color: #7253ed;">+10 points</span>
+- Navigate on a map with randomly placed obstacles (position randomization ≈ 0.25 m)  				<span style="float: right; color: #7253ed;">+10 points</span>
 
 
 ### Detection <span style="float: right;">15 points</span>
@@ -62,14 +64,28 @@ Baseline 70 points + bonus 30 points, 100 in total. The final demo takes place i
 
 
 ### System Analysis <span style="float: right;">+5 points</span>
-> Send a concise report (2 pages max) with figures directly to TA Zhaoqing Zeng in a private QQ message by **December 14 at 23:59**. Use your own measurements. One item +3, both +5.
+> Send a concise report (2 pages max) with figures directly to TA Zhaoqing Zeng in a private QQ message by **December 22 at 23:59**. Use your own measurements. One category +3, any two +5; sub-tasks are not separately creditable.
 
-- Performance optimization
-  - Reduce detection latency; report before and after
-  - Reduce CPU load on the NUC; report before and after
-- Calibration & alignment
-  - Align camera and lidar timestamps
-  - Automate hand-eye calibration
+- **Performance optimization** (+3 alone)
+
+  <pre>
+  ├─ Detection latency (before/after)
+  └─ CPU load (before/after)
+  </pre>
+
+- **Calibration & alignment** (+3 alone)
+
+  <pre>
+  ├─ Timestamp provenance (vendor docs)
+  └─ <a href="{{ site.baseurl }}/hand-eye-calibration/">Hand-eye calibration</a> (camera → gripper, residual)
+  </pre>
+
+- **Arm end-effector control** (+3 alone)
+
+  <pre>
+  ├─ RViz: overlay FK(command joints) vs FK(actual joints)
+  └─ <a href="{{ site.baseurl }}/arm-end-effector-control/">Cartesian PID → IK → joint space</a>; report tracking error before/after
+  </pre>
 
 <br>
 
